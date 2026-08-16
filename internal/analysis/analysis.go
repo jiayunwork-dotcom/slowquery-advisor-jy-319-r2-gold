@@ -57,7 +57,7 @@ type Result struct {
 // Suggest 针对聚合统计给出索引/优化建议。
 func Suggest(s *Stats) []string {
 	var tips []string
-	if s.Count == 0 {
+	if s == nil || s.Count == 0 {
 		return tips
 	}
 	if s.MaxExamined > 1000 && s.MaxSent > 0 && s.MaxExamined/s.MaxSent > 1000 {
